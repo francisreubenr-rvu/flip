@@ -68,9 +68,9 @@ Do not hardcode font names or colour values — always use the CSS vars.
 
 ## Scrape / Screenshot Scripts
 
-`scrape.mjs`, `scrape2.mjs`, `pinterest-scrape.mjs`, `pinterest-extract.mjs`, `screenshot-all.mjs`, `screenshot-tabs.mjs`, `shot.mjs`
+`scripts/scrape.mjs`, `scripts/scrape2.mjs`, `scripts/pinterest-scrape.mjs`, `scripts/pinterest-extract.mjs`, `scripts/screenshot-all.mjs`, `scripts/screenshot-tabs.mjs`, `scripts/shot.mjs`
 
-All connect via `chromium.connectOverCDP('http://localhost:9222')`. They require Chrome already running with `--remote-debugging-port=9222` and fail silently if it isn't. Run them with `bun <script>.mjs`.
+All connect via `chromium.connectOverCDP('http://localhost:9222')`. They require Chrome already running with `--remote-debugging-port=9222` and fail silently if it isn't. Run them with `bun scripts/<script>.mjs`.
 
 ---
 
@@ -79,7 +79,7 @@ All connect via `chromium.connectOverCDP('http://localhost:9222')`. They require
 - Production is a static export on GitHub Pages, built with `output: 'export'` in `next.config.ts` and served at `https://francisreubenr-rvu.github.io/flip/`. The sanctioned deploy path is push to `main`, which triggers `.github/workflows/deploy.yml` (GitHub Actions → GitHub Pages, via `actions/configure-pages` / `actions/upload-pages-artifact` / `actions/deploy-pages`) — no manual deploy step, no server, no Vercel.
 - **After any UI change, run the `verify-live` skill before reporting done**: screenshot desktop AND 390px mobile, exercise the interaction, read the console. Verify the *deployed* URL (`https://francisreubenr-rvu.github.io/flip/`) when the complaint mentions production.
 - **iOS/iPadOS is a known trouble spot for the MusicPlayer** — WebAudio requires a user gesture to start an AudioContext, and autoplay is restricted. Any audio change must be reasoned against (and ideally tested at) mobile Safari constraints.
-- Screenshot/Playwright scripts must run from this project (`bun <script>.mjs`), never from `/tmp` — module resolution fails there. Before starting `bun dev`, kill stale listeners: `lsof -ti:3000 | xargs kill` (orphaned dev servers accumulate on this machine).
+- Screenshot/Playwright scripts must run from this project (`bun scripts/<script>.mjs`), never from `/tmp` — module resolution fails there. Before starting `bun dev`, kill stale listeners: `lsof -ti:3000 | xargs kill` (orphaned dev servers accumulate on this machine).
 
 ## Working on this codebase
 
