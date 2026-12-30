@@ -6,6 +6,10 @@ Flip is a calm focus app made of paper and ink. It is one web page with five not
 
 **[Open flip](https://francisreubenr-rvu.github.io/flip/)**
 
+<p align="center">
+  <img src="docs/images/focus.webp" alt="The Focus page: a 25-minute timer on graph paper, with tabs for short and long breaks and sea creatures drawn along the bottom." width="100%">
+</p>
+
 | Page | What's on it |
 |---|---|
 | **Daily** | Your intention for the day and a log of what you got done |
